@@ -1,0 +1,34 @@
+# Investigación competitiva
+
+Consultada 2026-11-26 desde sitios oficiales/repositorios. Revisión documental; no se probaron productos, exactitud, rendimiento ni hardware. “No documentado” se conserva como UNKNOWN, no como inexistencia.
+
+| Producto | Capacidades y plataforma documentadas | Licencia/privacidad/limitación visible | Diferencia de enfoque posible |
+|---|---|---|---|
+| HWiNFO | detalle hardware/sensores, report/log; Windows y DOS según licencia | free Windows no comercial; Pro comercial; privacy details y Linux nativo no verificados | LinuxReady enfatiza evidencia Linux/migración multiplataforma, sin afirmar mayor profundidad |
+| AIDA64 | inventario SW/HW, sensores/alertas, estabilidad, benchmarks, reportes, auditoría por edición; Windows | comercial por edición; docs dicen synthetic benches no representan todo rendimiento real | perfil técnico/compatibility evidence antes/después |
+| CPU-Z | CPU/board/memory, benchmark/validation pages, SDK profesional; Windows x86/x64 | freeware según CPUID; alcance diagnóstico y Linux unknown | CPU-Z es enfoque corto; no migration suite documentada |
+| GPU-Z | GPU/display identity, clocks, memory, PCIe load test, validation, BIOS backup; Windows 7+ x86/x64 | gratis personal/comercial pero redistribución comercial limitada; update query, upload VBIOS user-initiated | mostrar procedencia/consent y no backup/write de BIOS |
+| Speccy | inventario de hardware/software PC; Windows | Free/Pro, personal use; requirements list XP–10; sensores/bench no verificados | LinuxReady multiplataforma y compatibilidad específica distro |
+| HWMonitor | volts/temps/power/current/fans/clocks, CPU/GPU, SMART, battery; Windows x86/x64/ARM64 | free/Pro; Linux/mac no documentado | alta profundidad sensores Windows no se debe prometer superar |
+| LibreHardwareMonitor | sensor library: temp/fan/volt/load/frequency y app; Windows | MPL-2.0 repo; algunos sensores requieren admin | referencia de sensors con permiso explícito |
+| Open Hardware Monitor | sensores Windows y reportes; publicación WMI mencionada en docs | código público; estado actual/mantenimiento no fiable sin revisión commit/activity | tratar como referencia histórica, no probar que sigue cubriendo hardware moderno |
+| Hardinfo2 | inventory + benchmarks, sync opcional de resultados | Linux, GPL-2.0-or-later; sync/envío opcional con opt-out según README | inventario Linux y benchmark, privacidad local default diferenciadora |
+| hw-probe / Linux Hardware Database | captura local de hardware/operability y reporte a base comunitaria | Linux; publicación/subida user initiated/documentada; sensibilidad por hardware report | Live Probe debe ser exportable y offline; enviar comunidad nunca automático |
+| Phoronix Test Suite / OpenBenchmarking | test framework + suites XML, ejecución/reporte/comparación | GPL-3.0; publicación/servicio OpenBenchmarking es externo | inspiración para metodología y metadatos, no dependencia remota |
+| inxi | inventario CLI HW/SW/drivers/graphics/kernel/network; Linux, best effort BSD | GPL-3.0; opciones de ocultar/redactar datos | baseline de recopilación Linux; no equivalente a verificación de soporte por distro |
+| lshw | CLI de inventario hardware, datos de firmware/SO/kernel/procfs | Linux; man page secundaria indica GPLv2; upstream vigente UNKNOWN | salida útil para diagnóstico técnico; fuente secundaria y mantenimiento a revisar |
+| smartmontools | smartctl/smartd SMART ATA/SATA/SCSI/NVMe, Linux/macOS/Windows/BSD+ | GPL-2.0-or-later; passthrough y permisos/bridge limitan datos | adaptar solo health read, sin test destructivo; importar estado y método |
+| CrystalDiskInfo | SMART, estado/alerta para storage; Windows XP–11 según página actual | MIT según proyecto/manual; no confundir con CrystalDiskMark (benchmark separado) | LinuxReady debe distinguir health de benchmark, no extrapolar SMART |
+| Windows System Information, Device Manager, Task Manager, Storage cmdlets | inventario/estado, drivers/dispositivos, recursos, Storage health providers | integradas; cobertura según provider; no sensor universal | LinuxReady agrega explicación/contexto, no reemplaza herramientas OS |
+| macOS System Information y Activity Monitor | hardware/SO, CPU/memoria/GPU/energía/disco/red/procesos según tool | nativas; low-level telemetry no completa en API pública | señalar opacidad de drivers/sensores, orientar Linux según hardware/Apple architecture |
+| Linux herramientas base | kernel proc/sysfs, udev, smartmontools e inxi/lshw/hw-probe | distribuciones y servicios varían; no utilería única oficial identificada | construir lectura coherente con disponibilidad, sin asumir paquetes instalados |
+
+## Fuentes principales
+
+- HWiNFO [licencias](https://www.hwinfo.com/licenses/) / [features](https://www.hwinfo.com/features.html); AIDA64 [ediciones](https://www.aida64.com/compare-aida64-features?language_content_entity=en), [benchmarks](https://www.aida64.com/user-manual/benchmarks?language_content_entity=en); CPU-Z [CPUID](https://www.cpuid.com/softwares/cpu-z.htm).
+- [GPU-Z](https://www.techpowerup.com/gpuz/), [HWMonitor](https://www.cpuid.com/softwares/hwmonitor.html), [Speccy](https://www.ccleaner.com/speccy/download), [CrystalDiskInfo](https://crystalmark.info/en/software/CrystalDiskInfo/).
+- [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [Open Hardware Monitor](https://github.com/HardwareMonitor/openhardwaremonitor), [Hardinfo2](https://github.com/hardinfo2/hardinfo2), [hw-probe](https://github.com/linuxhw/hw-probe).
+- [Phoronix Test Suite](https://github.com/phoronix-test-suite/phoronix-test-suite/blob/master/documentation/phoronix-test-suite.md), [OpenBenchmarking suites](https://openbenchmarking.org/suites/), [inxi](https://github.com/smxi/inxi), [smartmontools](https://github.com/smartmontools/smartmontools), [CrystalDiskInfo](https://crystalmark.info/en/software/CrystalDiskInfo/).
+- Nativas: [Microsoft System Information](https://support.microsoft.com/en-us/windows/experience/description-of-microsoft-system-information-msinfo32-exe-tool), [Get-PhysicalDisk](https://learn.microsoft.com/en-us/powershell/module/storage/get-physicaldisk?view=windowsserver2025-ps), [Apple System Information](https://support.apple.com/en-mide/guide/system-information/welcome/mac), [Activity Monitor](https://support.apple.com/guide/activity-monitor/welcome/mac).
+
+**Conclusión prudente:** productos existentes cubren fragmentos profundos de inventario/sensores/benchmark. La hipótesis diferenciadora de LinuxReady es integrar evidencia versionada, evaluación explícita de Linux y pruebas Live/migración en un flujo local. Es hipótesis de producto PROPOSED, no ventaja demostrada. Privacy/licensing policies requieren documentación exacta por producto/edición; detalles no expuestos quedan UNKNOWN.
