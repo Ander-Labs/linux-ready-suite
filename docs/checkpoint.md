@@ -1,26 +1,22 @@
 # Checkpoint de proyecto
 
-**Estado:** Fase 0/0.1 documentalmente cerradas; inicio de Fase 1 pendiente de baseline Git · **corte:** 2026-11-27 · etiquetas: VERIFIED / SUPPORTED / PROPOSED / UNKNOWN / BLOCKED.
+**Estado actual (2026-11-29):** cierre F1 en commit `459db20` (pendiente de incluir actualización final de validación/checkpoint). Rama `feat/phase-1-foundation`, basada en `0889149`, upstream `origin/feat/phase-1-foundation`. La consulta autorizada a GitHub confirmó que todavía no hay PR abierto; crear PR contra `main` y dejarlo sin merge.
+
+**Estado:** Fase 0/0.1 cerradas; Fase 1 en implementación/cierre · **corte:** 2026-11-28 · etiquetas: VERIFIED / SUPPORTED / PROPOSED / UNKNOWN / BLOCKED.
 
 ## Smoke nativo
 
-El usuario confirma que `pnpm tauri dev --verbose` abrió la ventana nativa desde su terminal Debian WSL habitual; Vite 8.3.8, URL 127.0.0.1:1420, Cargo `dev` 1m02s y binario ejecutado. Evidencia de usuario, no reproducida aquí. No acredita hardware físico ni compatibilidad multiplataforma.
+El usuario confirmó previamente que `pnpm tauri dev --verbose` abrió una ventana nativa desde Debian WSL. Es evidencia del usuario, no reproducida durante esta revisión y no acredita hardware físico ni compatibilidad multiplataforma.
 
-## Baseline Git
+## Verificado durante el cierre
 
-La identidad Git está configurada (`Ander-Labs`, correo local existente). No se pudo inicializar porque `.git` está montado de solo lectura en este entorno (`git init -b main` falla al crear `.git/hooks`). `.gitignore` actualizado cubre `target`, dependencias, build, DB locales y secretos. Lockfiles conservados. Aún no hay rama ni baseline commit; sin remoto. Fase 1 no se inicia hasta establecer ese baseline, como condición indicada por el usuario.
-
-## Verificado
-
-- Árbol existente conserva la plantilla Tauri 2/SvelteKit 2/Svelte 5/adapter-static. No se regeneró, migró ni modificó config/manifests.
-- Dependencias del frontend instaladas: Svelte 5.59.1, SvelteKit 2.70.4, adapter-static 3.0.11, Vite 8.3.8, TS 6.0.3, Tauri JS/CLI 2.12.5/2.12.6.
-- Host Debian 12 WSL2 x86_64; kernel `6.18.54.1-microsoft-standard-WSL2`; Rust/Cargo 1.99.1; Node 22.23.4/npm 10.9.9/pnpm 12.23.0. NVM contiene Node 24.22.3, pero alias `default` es 22.
-- `svelte-kit sync`: exit 0, 59.9 s; `pnpm check`: exit 0, 0 errores y 0 advertencias (~49 s); `pnpm build`: exit 0, adapter-static escribió `build/` (60.5 s).
-- `cargo check --locked --manifest-path src-tauri/Cargo.toml`: exit 0; Cargo informó `Finished dev profile` tras 28 min 01 s.
-- WebKitGTK 4.1 2.50.6, GTK 3.24.38, librsvg y dependencias de compilación instaladas; WSLg env/socket presentes.
-- `git` falla: `.git` directorio vacío; sin repo padre detectado. No se inicializó ni reparó.
-- `pnpm tauri info` imprimió entorno nativo, pero DNS a crates.io falló; se canceló durante reintentos, código 130. Resultado parcial.
-- `pnpm tauri dev` en sandbox inició Vite, pero el bind a `127.0.0.1:1420` falló con `EPERM`. El usuario confirma que en su terminal el navegador muestra la plantilla default, pero la ventana nativa no abrió; falta el stderr del intento habitual.
+- Baseline recuperable `0889149`; rama activa `feat/phase-1-foundation`, con upstream `origin/feat/phase-1-foundation`.
+- `cargo check --locked --workspace` pasó antes de integrar plugins. `pnpm check` pasó: cero errores y cero advertencias. Estos checks no reprodujeron E0277/E0597 del IPC.
+- Resolución después de añadir plugins: `tauri-plugin-single-instance 2.5.5`, `tauri-plugin-window-state 2.5.0`; Cargo indicó 99 paquetes resueltos para MSRV 1.90. `cargo check --locked --workspace` pasó en Linux x86_64 en 14m30s.
+- Rustup solo tiene `stable-x86_64-unknown-linux-gnu` activo (Rust/Cargo 1.99.1); no hay toolchain exacto 1.90 instalado. Solo el target Linux x86_64 puede validarse en este entorno.
+- HTTP de crates.io requirió ejecución autorizada fuera del sandbox para resolver/descargar dependencias. El lockfile raíz se debe conservar en el commit.
+- El callback Single Instance se registra primero, y ejecuta `unminimize`, `show` y `set_focus` sobre `main` si existe. Window State se registra segundo. Ningún permiso plugin ni binding frontend se añadió.
+- CLI independiente aún no se inicia; las nuevas dependencias se compilan para Desktop y no afectan al crate `linuxready-core`.
 
 ## Arquitectura/documentos
 
@@ -28,15 +24,22 @@ La identidad Git está configurada (`Ander-Labs`, correo local existente). No se
 - Nuevo diseño de workspace minimiza crates: `src-tauri` + `linuxready-core` inicial; adapters/CLI/Probe se crean en fases con necesidad real.
 - Hallazgos DTO documentados: `TaskEvent` discriminado, import sin hora con razón, certificación diferenciada de prueba local; implementarlos/parity tests en Fase 1.
 - Propuesta P0/P1/P2, floors de OS, entorno compiled/executed/functional/physical y rights review: ver documentos nuevos.
-- Los ADR permanecen PROPOSED. Ninguna dependencia se añadió; sin cambios a `Cargo.toml`, `package.json`, Tauri config, `.gitignore` o sistema.
+- Fase 1 implementa `linuxready-core`, persistencia inicial SQLite/SQLx desde Rust, IPC tipado Rust/TypeScript y shell Svelte/Tauri. El workspace tiene raíz `Cargo.toml` y lockfile en raíz; el antiguo lockfile bajo `src-tauri/` se retiró al convertirse en workspace.
+- `docs/architecture/tauri-plugin-strategy.md` registra evaluación completa. Se integran únicamente Single Instance 2.5.5 y Window State 2.5.0 en `src-tauri`; su scope es Desktop y no hay permisos/frontend APIs habilitados. Se eleva `rust-version` a 1.90 por el requisito oficial de plugins-workspace v2.
+- Cargo informó resolución de 99 paquetes compatibles con Rust 1.90; la validación de compilación de esta resolución está en curso. La compilación Linux previa con el workspace antes de los plugins pasó. No se ha validado Windows/macOS ni toolchain exacto 1.90.
+- `cargo test --locked -p linuxready-core` pasó: 3 tests, 0 fallidos. `cargo test --locked --workspace` fue detenido tras quedar varios minutos en codegen GTK; no devolvió diagnóstico ni resultado final. El plugin/adaptador sí pasó `cargo check`.
+- `pnpm check` pasó con 0 errores / 0 warnings; Vitest pasó con 1 test. `pnpm build` pasó y escribió `build/`.
+- `pnpm test:e2e` agotó el timeout de 120 s esperando Vite tanto dentro del sandbox como con permisos ampliados; e2e permanece sin resultado. Se requiere reproducir en el entorno nativo de desarrollo.
+- E0277 y E0597 no se reproducen en `cargo check --locked --workspace` ni en `pnpm check`.
+- ADR-0001 y ADR-0003 anotan los límites de integración; ADR-0004 toma la decisión de plugins y MSRV. No se actualiza `package.json` para añadir bindings de plugin.
 
 ## Gates abiertos
 
-- **BLOCKER_PHASE_1:** repo Git local válido + baseline recuperable, aprobación explícita del usuario y diagnosticar ventana Tauri nativa no abierta; escoger crates al iniciar el incremento correspondiente.
+- **BLOCKER_PHASE_1 (al checkpoint):** push del commit actualizado y crear PR contra `main` (no existía al consultar GitHub). No fusionar PR ni iniciar Fase 2. E2E y `cargo test --workspace` quedan como limitaciones de esta sesión, sin fallo de compilación demostrado.
 - **BLOCKER_MODULE:** rights de datasets externos; validar API/permisos/adapter por capacidad; catalog signing antes de actualizar.
 - **BLOCKER_RELEASE:** aprobación de licencia de código, ejecutables nativos/VM/hardware por plataforma, signing/notarization, SBOM y derechos cerrados.
 - **NON_BLOCKING:** ausencia de hardware de todas las plataformas para elaborar core/fixtures/CI; PDF/GPU-energy benchmark/AI/fleet.
 
-## Reanudación
+## Cierre de esta revisión
 
-Leer `phase-0.1-review.md`, `research/scaffold-validation.md` y `research/phase-0-coverage-matrix.md`. Si se retoma el smoke, revisar el stderr de `pnpm tauri dev` de la terminal del usuario; Fase 1 no empieza sin aprobación explícita. No asumir que UNKNOWN significa que el hardware o función está ausente.
+Verificar las salidas finales de `cargo check/test`, `pnpm check/test/build` y formato/lints elegidos; confirmar el estado del PR. No fusionar el PR ni comenzar Fase 2. No asumir que UNKNOWN significa que el hardware o función está ausente.
