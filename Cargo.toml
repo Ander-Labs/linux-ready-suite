@@ -1,5 +1,5 @@
 [workspace]
-members = ["src-tauri", "crates/linuxready-core"]
+members = ["src-tauri", "crates/linuxready-core", "crates/linuxready-discover"]
 resolver = "3"
 
 [workspace.package]

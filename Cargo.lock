@@ -2196,6 +2196,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "linuxready-discover"
+version = "0.1.0"
+dependencies = [
+ "linuxready-core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "litemap"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
