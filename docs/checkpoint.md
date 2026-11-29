@@ -9,6 +9,10 @@
 - Deuda heredada: `cargo test --workspace --locked` detenido en GTK codegen sin resultado; Playwright `pnpm test:e2e` agotó timeout de Vite. No se repitió auditoría F1.
 - F2.1 en curso: nuevo crate `linuxready-discover`, modelos serializables para request/options/session/progress/result/snapshots/devices/capabilities/warnings/evidence/provenance y token de cancelación. Reutiliza `Observation`, `Capability`, `Id` de core. Aún sin recopiladores de hardware ni persistencia.
 - Investigación API/dependencias y evidencia de detección real aún pendientes; no declarar cobertura de plataforma hasta validar cada adaptador.
+- Continuación: cancelación observable mientras `run_collector` espera, timeout diferenciado, capacidades explícitas por categoría y `DiscoverObservation` tipado. Pruebas cancelación previa/en curso, timeout, serialización/privacidad y capacidades añadidas; resultado cargo en curso/no atribuir éxito hasta completar.
+- F2.2: recopilador Linux OS implementado con `std`, `os-release`, procfs/sysfs. Windows/macOS sólo identifican el target y reportan adaptador pendiente; no verificados. Análisis: `docs/discover/platform-apis.md`. Virtualización sólo como indicio, sin comando externo.
+- Evidencia real Linux generada por `cargo run -p linuxready-discover --example system_snapshot --locked`: Debian GNU/Linux 12 (bookworm), ID `debian`, VERSION_ID `12`, kernel `6.18.54.1-microsoft-standard-WSL2`, arquitectura `x86_64`, entorno `wsl`. JSON incluye estado, fuente, método, fecha, evidencia y procedencia; no lee hostname/seriales. Es WSL guest, no evidencia del Windows host.
+- Validación en Linux x86_64: `cargo fmt --all -- --check` pasó; `cargo test -p linuxready-discover --locked` pasó (8 tests); `cargo check --workspace --locked` pasó; `cargo clippy -p linuxready-discover --all-targets --locked -- -D warnings` pasó. No representa validación Windows/macOS.
 
 **Estado:** Fase 0/0.1 cerradas; Fase 1 en implementación/cierre · **corte:** 2026-11-28 · etiquetas: VERIFIED / SUPPORTED / PROPOSED / UNKNOWN / BLOCKED.
 

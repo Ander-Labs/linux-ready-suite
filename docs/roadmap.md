@@ -51,6 +51,12 @@ Cada incremento se hace como cambio pequeño después de permiso para toda la fa
 - Entry: ports/platform CI; exit: supported per explicit SKU/device tests, partial errors and WSL labels accepted.
 - Tests: unit/golden/adapters, VM and hardware by classes; R/D/H evidence.
 
+### Estado de ejecución (2026-11-29)
+
+- F2.1 contratos compartidos y cancelación/timeouts: implementado en rama dependiente `feat/phase-2-discover`; 8 tests del crate pasan.
+- F2.2 Linux OS: recopilador real mediante `std`, os-release, procfs/sysfs; evidencia WSL guest inspeccionada. Windows/macOS están explícitamente incompletos y sin validación cruzada.
+- Próximo: completar recopilación OS nativa Windows/macOS y orquestador/persistencia/IPC/UI según incrementos, luego F2.3. No iniciar Diagnose ni posteriores.
+
 ## Fase 3 — LinuxReady Diagnose
 
 - Objectives: bounded metrics, sensors, storage health, diagnostics hypotheses.

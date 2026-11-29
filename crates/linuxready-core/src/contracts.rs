@@ -16,6 +16,11 @@ pub enum Capability {
     Graphics,
     Network,
     Sensor,
+    Firmware,
+    Devices,
+    Battery,
+    Drivers,
+    Virtualization,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
