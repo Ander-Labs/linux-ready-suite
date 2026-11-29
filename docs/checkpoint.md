@@ -1,6 +1,14 @@
 # Checkpoint de proyecto
 
-**Estado actual (2026-11-29):** cierre F1 publicado en rama `feat/phase-1-foundation`, commit `6faca16` más este checkpoint final. PR [#1](https://github.com/Ander-Labs/linux-ready-suite/pull/1) abierto contra `main`, sin merge. No iniciar Fase 2.
+**Estado actual (2026-11-29):** Fase 2 autorizada. Rama activa `feat/phase-2-discover`, dependiente de `feat/phase-1-foundation` (`92b571d`). PR [#1](https://github.com/Ander-Labs/linux-ready-suite/pull/1) sigue abierto contra `main`; propietario autorizó su merge cuando esté listo, pero no se ha fusionado. No cambiar `main` directamente.
+
+## Fase 2 — inicio
+
+- Baseline revisado: `main` local/remoto en `0889149`; working tree limpio antes de crear la rama; PR #1 abierto, head `92b571d`.
+- Evidencia de Fase 1 preservada: workspace `cargo check --locked`, tests linuxready-core (3), pnpm check, Vitest (1) y pnpm build pasaron según checkpoint/PR.
+- Deuda heredada: `cargo test --workspace --locked` detenido en GTK codegen sin resultado; Playwright `pnpm test:e2e` agotó timeout de Vite. No se repitió auditoría F1.
+- F2.1 en curso: nuevo crate `linuxready-discover`, modelos serializables para request/options/session/progress/result/snapshots/devices/capabilities/warnings/evidence/provenance y token de cancelación. Reutiliza `Observation`, `Capability`, `Id` de core. Aún sin recopiladores de hardware ni persistencia.
+- Investigación API/dependencias y evidencia de detección real aún pendientes; no declarar cobertura de plataforma hasta validar cada adaptador.
 
 **Estado:** Fase 0/0.1 cerradas; Fase 1 en implementación/cierre · **corte:** 2026-11-28 · etiquetas: VERIFIED / SUPPORTED / PROPOSED / UNKNOWN / BLOCKED.
 
