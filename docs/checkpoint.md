@@ -2,6 +2,8 @@
 
 **Estado actual (2026-11-29):** Fase 2 autorizada. Rama activa `feat/phase-2-discover`, dependiente de `feat/phase-1-foundation` (`92b571d`). PR [#1](https://github.com/Ander-Labs/linux-ready-suite/pull/1) sigue abierto contra `main`; propietario autorizó su merge cuando esté listo, pero no se ha fusionado. No cambiar `main` directamente.
 
+PR dependiente de Fase 2: [#2](https://github.com/Ander-Labs/linux-ready-suite/pull/2), draft contra `feat/phase-1-foundation`; no fusionar mientras la base #1 no esté integrada.
+
 ## Fase 2 — inicio
 
 - Baseline revisado: `main` local/remoto en `0889149`; working tree limpio antes de crear la rama; PR #1 abierto, head `92b571d`.
