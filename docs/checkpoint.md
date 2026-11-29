@@ -1,6 +1,6 @@
 # Checkpoint de proyecto
 
-**Estado actual (2026-11-29):** cierre F1 en commit `459db20` (pendiente de incluir actualización final de validación/checkpoint). Rama `feat/phase-1-foundation`, basada en `0889149`, upstream `origin/feat/phase-1-foundation`. La consulta autorizada a GitHub confirmó que todavía no hay PR abierto; crear PR contra `main` y dejarlo sin merge.
+**Estado actual (2026-11-29):** cierre F1 publicado en rama `feat/phase-1-foundation`, commit `6faca16` más este checkpoint final. PR [#1](https://github.com/Ander-Labs/linux-ready-suite/pull/1) abierto contra `main`, sin merge. No iniciar Fase 2.
 
 **Estado:** Fase 0/0.1 cerradas; Fase 1 en implementación/cierre · **corte:** 2026-11-28 · etiquetas: VERIFIED / SUPPORTED / PROPOSED / UNKNOWN / BLOCKED.
 
@@ -35,7 +35,7 @@ El usuario confirmó previamente que `pnpm tauri dev --verbose` abrió una venta
 
 ## Gates abiertos
 
-- **BLOCKER_PHASE_1 (al checkpoint):** push del commit actualizado y crear PR contra `main` (no existía al consultar GitHub). No fusionar PR ni iniciar Fase 2. E2E y `cargo test --workspace` quedan como limitaciones de esta sesión, sin fallo de compilación demostrado.
+- **CIERRE_FASE_1:** implementación y PR publicados; `cargo check`, tests core, checks/tests/build frontend pasan. E2E y `cargo test --workspace` quedan como limitaciones de esta sesión, sin fallo de compilación demostrado. Dejar PR abierto; no fusionar ni iniciar Fase 2.
 - **BLOCKER_MODULE:** rights de datasets externos; validar API/permisos/adapter por capacidad; catalog signing antes de actualizar.
 - **BLOCKER_RELEASE:** aprobación de licencia de código, ejecutables nativos/VM/hardware por plataforma, signing/notarization, SBOM y derechos cerrados.
 - **NON_BLOCKING:** ausencia de hardware de todas las plataformas para elaborar core/fixtures/CI; PDF/GPU-energy benchmark/AI/fleet.
