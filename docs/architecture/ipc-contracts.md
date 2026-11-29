@@ -1,6 +1,8 @@
 # Contratos IPC y modelo de disponibilidad
 
-**Estado:** PROPOSED. El dominio define DTO versionados; Tauri solo ofrece frontera de transporte. Mantener TypeScript schema generado o verificable contra Rust al implementar.
+**Estado:** Implementado para metadatos y preferencia de idioma. El dominio define DTO versionados; Tauri es la frontera de transporte. El frontend conserva tipos TypeScript alineados con serde snake_case.
+
+`app_metadata` devuelve `ResultEnvelope<AppMetadata>`. El comando async `set_locale` devuelve `Result<ResultEnvelope<()>, PublicError>` para cumplir el contrato de comandos async de Tauri: el éxito usa el envelope; los errores serializan directamente `PublicError` para evitar envolver dos veces el fallo. Locale se limita a `en`/`es`; no se aceptan rutas, shell, SQL ni archivos del cliente. SQL usa bind parameters.
 
 ```rust
 struct Envelope<T> { schema_version: u16, request_id: String, payload: T }

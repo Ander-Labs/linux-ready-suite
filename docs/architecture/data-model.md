@@ -1,6 +1,6 @@
 # Modelo de datos SQLite
 
-**Conceptual, PROPOSED.** Invariantes centrales: UUID/ULID stable IDs; UTC timestamps; normalización explícita/unidades; migraciones numeradas transaccionales; FK con `ON DELETE` definido; sin raw JSON como única representación de campos consultables. Reservar `schema_version`/`rule_version`.
+**Conceptual, fases futuras.** Fase 1 solo implementa `app_metadata(key,value,updated_at)` para preferencias locales. Las tablas funcionales de abajo siguen siendo propuestas futuras y no se crean en esta fase. Invariantes centrales: UUID/ULID stable IDs; UTC timestamps; normalización explícita/unidades; migraciones numeradas transaccionales; FK con `ON DELETE` definido; sin raw JSON como única representación de campos consultables. Reservar `schema_version`/`rule_version`.
 
 | Tabla | Campos clave / propósito | Índices y relaciones |
 |---|---|---|

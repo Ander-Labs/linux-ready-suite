@@ -5,6 +5,7 @@ node_modules
 **/build/
 /.svelte-kit
 **/.svelte-kit/
+/test-results/
 /package
 .env
 .env.*
